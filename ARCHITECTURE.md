@@ -604,7 +604,8 @@ Tests verify that trading-loop code uses async Django APIs or `sync_to_async`. T
 
 ### Repository delivery and stage gate
 
-- The canonical remote is `https://github.com/sergey-pyatlin/trading_bot` (`main`).
+- The canonical remote is `https://github.com/sergey-pyatlin/trading_bot` (`main`); repository documents are the source of truth.
+- Every documentation change must be accompanied by a repository update in the same task: commit and push the change, then merge its pull request into `main`. A local-only documentation edit must not be reported as complete. If repository access or CI blocks publication, report the blocker explicitly.
 - Every successfully completed stage must be recorded in this repository before work proceeds to the next stage: commit and push the stage branch, then merge its pull request into `main`. The stage is complete only after merge; record the resulting merge commit SHA in the plan/release notes.
 - Work on a short-lived feature branch and merge through a pull request after required CI checks pass. The initial repository bootstrap may push the first reviewed commit directly to `main` because the remote is empty; subsequent stages use pull requests.
 - Keep commits scoped to the stage; do not commit secrets, local environment files, or live credentials. Do not start the next stage if push/merge access or required CI is unavailable.
