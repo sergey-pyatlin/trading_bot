@@ -2,7 +2,7 @@
 
 ## 1. Scope and Goals
 
-This repository will contain a Django-based algorithmic trading platform with an asyncio trading loop and exchange integrations. Stage 1 is architecture only: no application code, migrations, or infrastructure deployment files are created.
+This repository is planned to contain a Django-based algorithmic trading platform with an asyncio trading loop and exchange integrations. Current status: architecture and planning only; implementation has not started and is not authorized. The roadmap below describes proposed future work, not permission to execute it. Stage 0 remains blocked until the project owner explicitly approves implementation. Until then, do not create application code, migrations, or infrastructure deployment files.
 
 The design prioritizes:
 
@@ -609,11 +609,12 @@ Tests verify that trading-loop code uses async Django APIs or `sync_to_async`. T
 - Every successfully completed stage must be recorded in this repository before work proceeds to the next stage: commit and push the stage branch, then merge its pull request into `main`. The stage is complete only after merge; record the resulting merge commit SHA in the plan/release notes.
 - Work on a short-lived feature branch and merge through a pull request after required CI checks pass. The initial repository bootstrap may push the first reviewed commit directly to `main` because the remote is empty; subsequent stages use pull requests.
 - Keep commits scoped to the stage; do not commit secrets, local environment files, or live credentials. Do not start the next stage if push/merge access or required CI is unavailable.
+- Current status: implementation has not started; no roadmap stage is authorized until explicit owner approval. Stage 0 is BLOCKED pending that approval.
 
-### Stage 0: Repository and project foundation
+### Stage 0: Repository and project foundation (BLOCKED)
 
-- Connect the local working copy to the existing empty GitHub remote and populate it with project metadata, CI, Django settings, PostgreSQL, Redis, and Celery configuration.
-- Configure Git author identity and verify authenticated push access before implementation; do not embed credentials in the remote URL.
+- Completed bootstrap: connect the local working copy to GitHub, publish the architecture/plan documents, configure Git author identity, and verify authenticated push access.
+- Remaining work after explicit approval: add project metadata, CI, Django settings, PostgreSQL, Redis, and Celery configuration.
 - Keep local, staging, T-Invest sandbox, and future production settings separate.
 - Add the versioned DRF API skeleton, Django Admin, and health endpoints.
 - Gate completion on green CI and the bootstrap commit pushed to `main`.
