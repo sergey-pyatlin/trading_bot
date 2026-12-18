@@ -21,6 +21,10 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "rest_framework",
+    "apps.exchanges.apps.ExchangesConfig",
+    "apps.strategies.apps.StrategiesConfig",
+    "apps.risk.apps.RiskConfig",
+    "apps.execution.apps.ExecutionConfig",
 ]
 
 MIDDLEWARE = [
@@ -62,9 +66,7 @@ CACHES = {
 }
 
 CELERY_BROKER_URL = env.str("CELERY_BROKER_URL", default="redis://localhost:6379/1")
-CELERY_RESULT_BACKEND = env.str(
-    "CELERY_RESULT_BACKEND", default="redis://localhost:6379/2"
-)
+CELERY_RESULT_BACKEND = env.str("CELERY_RESULT_BACKEND", default="redis://localhost:6379/2")
 CELERY_ACCEPT_CONTENT = ["json"]
 CELERY_TASK_SERIALIZER = "json"
 CELERY_RESULT_SERIALIZER = "json"

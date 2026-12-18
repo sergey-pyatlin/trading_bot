@@ -13,9 +13,7 @@ def test_compose_defines_foundation_services_and_separate_migrations() -> None:
     compose = yaml.safe_load((ROOT / "docker-compose.yml").read_text(encoding="utf-8"))
 
     services = compose["services"]
-    assert {"web", "migrate", "celery-worker", "celery-beat", "postgres", "redis"} <= set(
-        services
-    )
+    assert {"web", "migrate", "celery-worker", "celery-beat", "postgres", "redis"} <= set(services)
     assert services["migrate"]["profiles"] == ["tools"]
     assert "migrate" not in services["web"]["command"]
     assert "config.asgi:application" in services["web"]["command"]

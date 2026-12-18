@@ -172,6 +172,7 @@ from decimal import Decimal
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Annotated
 
+
 class OHLCV(BaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -182,6 +183,7 @@ class OHLCV(BaseModel):
     close: Decimal
     volume: Decimal
 
+
 class MarketLimits(BaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -189,6 +191,7 @@ class MarketLimits(BaseModel):
     lot_size: Decimal
     min_volume: Decimal
     max_volume: Decimal | None = None
+
 
 class OrderRequest(BaseModel):
     model_config = ConfigDict(frozen=True)
@@ -200,6 +203,7 @@ class OrderRequest(BaseModel):
     volume: Decimal
     price: Decimal | None = None
 
+
 class Fill(BaseModel):
     model_config = ConfigDict(frozen=True)
 
@@ -208,6 +212,7 @@ class Fill(BaseModel):
     price: Decimal
     fee: Decimal
     timestamp_ms: int
+
 
 class RiskDecision(BaseModel):
     model_config = ConfigDict(frozen=True)
@@ -609,7 +614,7 @@ Tests verify that trading-loop code uses async Django APIs or `sync_to_async`. T
 - Every successfully completed stage must be recorded in this repository before work proceeds to the next stage: commit and push the stage branch, then merge its pull request into `main`. The stage is complete only after merge; record the resulting merge commit SHA in the plan/release notes.
 - Work on a short-lived feature branch and merge through a pull request after required CI checks pass. The initial repository bootstrap may push the first reviewed commit directly to `main` because the remote is empty; subsequent stages use pull requests.
 - Keep commits scoped to the stage; do not commit secrets, local environment files, or live credentials. Do not start the next stage if push/merge access or required CI is unavailable.
-- Current status: the project owner explicitly approved Stage 0 on 2026-12-18. Stage 0 was merged through PR #3. Merge commit: `014b4e0a412c88fefb6c1c5589e58fb85019b322`; both GitHub Actions CI runs completed successfully. Stage 1 is not authorized until a separate owner approval is recorded.
+- Current status: Stage 0 was completed and merged through PR #3. Merge commit: `014b4e0a412c88fefb6c1c5589e58fb85019b322`. The project owner approved Stage 1 on 2026-12-18; Stage 1 is IN PROGRESS and remains blocked from the next stage until tester PASS and merge.
 
 ### Stage 0: Repository and project foundation (COMPLETED — PR #3, MERGE 014B4E0A412C88FEF6C1C5589E58FB85019B322)
 
