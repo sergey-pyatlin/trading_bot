@@ -614,9 +614,11 @@ Tests verify that trading-loop code uses async Django APIs or `sync_to_async`. T
 - Every successfully completed stage must be recorded in this repository before work proceeds to the next stage: commit and push the stage branch, then merge its pull request into `main`. The stage is complete only after merge; record the resulting merge commit SHA in the plan/release notes.
 - Work on a short-lived feature branch and merge through a pull request after required CI checks pass. The initial repository bootstrap may push the first reviewed commit directly to `main` because the remote is empty; subsequent stages use pull requests.
 - Keep commits scoped to the stage; do not commit secrets, local environment files, or live credentials. Do not start the next stage if push/merge access or required CI is unavailable.
-- Current status: Stage 0 was completed and merged through PR #3. Merge commit: `014b4e0a412c88fefb6c1c5589e58fb85019b322`. The project owner approved Stage 1 on 2026-12-18; Stage 1 is IN PROGRESS and remains blocked from the next stage until tester PASS and merge.
+- Current status: Stage 0 was completed and merged through PR #3. Merge commit: `014b4e0a412c88fefb6c1c5589e58fb85019b322`. The project owner approved Stage 1 on 2026-12-18; Stage 1 passed the tester gate and was merged through PR #5. Merge commit: `ca9fa5f23ea4364e6e1b7ecfb321f17e2dd4a4df`. Stage 2 is not authorized until a separate owner approval is recorded.
 
 ### Stage 0: Repository and project foundation (COMPLETED — PR #3, MERGE 014B4E0A412C88FEF6C1C5589E58FB85019B322)
+
+### Stage 1: Domain, persistence, and contracts (COMPLETED — PR #5, MERGE CA9FA5F23EA4364E6E1B7ECFB321F17E2DD4ADF)
 
 - Completed bootstrap: connect the local working copy to GitHub, publish the architecture/plan documents, configure Git author identity, and verify authenticated push access.
 - Remaining work after explicit approval: add project metadata, CI, Django settings, PostgreSQL, Redis, and Celery configuration.
